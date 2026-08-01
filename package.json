@@ -1,0 +1,48 @@
+{
+  "name": "yy-clipcheck",
+  "version": "0.1.0",
+  "description": "Local, deterministic preflight checks for short-form video files.",
+  "author": "Cameron Emery",
+  "type": "module",
+  "bin": {
+    "clipcheck": "./bin/clipcheck.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schemas",
+    "clipcheck.config.example.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/clipcheck.js && npm test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yycore/clipcheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yycore/clipcheck/issues"
+  },
+  "homepage": "https://github.com/yycore/clipcheck#readme",
+  "keywords": [
+    "ffmpeg",
+    "ffprobe",
+    "shorts",
+    "reels",
+    "video",
+    "preflight"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

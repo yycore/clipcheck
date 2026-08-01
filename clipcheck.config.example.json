@@ -1,0 +1,7 @@
+{
+  "profile": "yy-vertical-v1",
+  "overrides": {
+    "maxDurationSeconds": 75,
+    "captionSidecar": "warning"
+  }
+}

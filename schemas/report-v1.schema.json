@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yycore.ai/schemas/clipcheck/report-v1.schema.json",
+  "title": "YY ClipCheck report v1",
+  "type": "object",
+  "required": ["schema_version", "tool", "profile", "summary", "files", "tool_errors"],
+  "properties": {
+    "schema_version": { "const": "yy.clipcheck/report/v1" },
+    "tool": { "$ref": "#/$defs/tool" },
+    "profile": { "$ref": "#/$defs/profile" },
+    "summary": { "$ref": "#/$defs/reportSummary" },
+    "files": { "type": "array", "items": { "$ref": "#/$defs/fileResult" } },
+    "tool_errors": { "type": "array", "items": { "$ref": "#/$defs/toolError" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableString": { "type": ["string", "null"] },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "yy-clipcheck" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": ["id", "label", "source_checked", "source_urls"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "source_checked": { "type": "string", "format": "date" },
+        "source_urls": { "type": "array", "items": { "type": "string", "format": "uri" } }
+      },
+      "additionalProperties": false
+    },
+    "reportSummary": {
+      "type": "object",
+      "required": ["files", "passed", "failed", "warnings", "tool_errors"],
+      "properties": {
+        "files": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 },
+        "tool_errors": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "format": {
+      "type": "object",
+      "required": ["durationSeconds", "formatNames", "sizeBytes", "bitRate", "fileExtension"],
+      "properties": {
+        "durationSeconds": { "$ref": "#/$defs/nullableNumber" },
+        "formatNames": { "type": "array", "items": { "type": "string" } },
+        "sizeBytes": { "$ref": "#/$defs/nullableNumber" },
+        "bitRate": { "$ref": "#/$defs/nullableNumber" },
+        "fileExtension": { "$ref": "#/$defs/nullableString" }
+      },
+      "additionalProperties": false
+    },
+    "video": {
+      "type": "object",
+      "required": [
+        "codec", "profile", "width", "height", "codedWidth", "codedHeight",
+        "rotationDegrees", "sampleAspectRatio", "aspectRatio", "pixelFormat",
+        "fieldOrder", "frameRate"
+      ],
+      "properties": {
+        "codec": { "$ref": "#/$defs/nullableString" },
+        "profile": { "$ref": "#/$defs/nullableString" },
+        "width": { "$ref": "#/$defs/nullableNumber" },
+        "height": { "$ref": "#/$defs/nullableNumber" },
+        "codedWidth": { "$ref": "#/$defs/nullableNumber" },
+        "codedHeight": { "$ref": "#/$defs/nullableNumber" },
+        "rotationDegrees": { "type": "number" },
+        "sampleAspectRatio": { "type": "number" },
+        "aspectRatio": { "$ref": "#/$defs/nullableNumber" },
+        "pixelFormat": { "$ref": "#/$defs/nullableString" },
+        "fieldOrder": { "$ref": "#/$defs/nullableString" },
+        "frameRate": { "$ref": "#/$defs/nullableNumber" }
+      },
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": ["object", "null"],
+      "required": ["codec", "sampleRate", "channels", "channelLayout"],
+      "properties": {
+        "codec": { "$ref": "#/$defs/nullableString" },
+        "sampleRate": { "$ref": "#/$defs/nullableNumber" },
+        "channels": { "$ref": "#/$defs/nullableNumber" },
+        "channelLayout": { "$ref": "#/$defs/nullableString" }
+      },
+      "additionalProperties": false
+    },
+    "media": {
+      "type": "object",
+      "required": ["format", "video", "audio"],
+      "properties": {
+        "format": { "$ref": "#/$defs/format" },
+        "video": { "$ref": "#/$defs/video" },
+        "audio": { "$ref": "#/$defs/audio" }
+      },
+      "additionalProperties": false
+    },
+    "loudness": {
+      "type": ["object", "null"],
+      "required": ["integratedLufs", "truePeakDbfs"],
+      "properties": {
+        "integratedLufs": { "$ref": "#/$defs/nullableNumber" },
+        "truePeakDbfs": { "$ref": "#/$defs/nullableNumber" }
+      },
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "required": ["id", "level", "status", "expected", "observed", "message"],
+      "properties": {
+        "id": { "type": "string" },
+        "level": { "enum": ["error", "warning"] },
+        "status": { "enum": ["pass", "fail", "not_observed"] },
+        "expected": { "type": "string" },
+        "observed": { "type": ["string", "null"] },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "fileSummary": {
+      "type": "object",
+      "required": ["status", "passed", "error_failures", "warnings"],
+      "properties": {
+        "status": { "enum": ["pass", "fail"] },
+        "passed": { "type": "integer", "minimum": 0 },
+        "error_failures": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "fileResult": {
+      "type": "object",
+      "required": ["path", "media", "loudness", "checks", "summary"],
+      "properties": {
+        "path": { "type": "string" },
+        "media": { "$ref": "#/$defs/media" },
+        "loudness": { "$ref": "#/$defs/loudness" },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+        "summary": { "$ref": "#/$defs/fileSummary" }
+      },
+      "additionalProperties": false
+    },
+    "toolError": {
+      "type": "object",
+      "required": ["path", "code", "message"],
+      "properties": {
+        "path": { "type": "string" },
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
