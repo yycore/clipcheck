@@ -10,3 +10,16 @@ test("runtime version stays synchronized with package metadata", () => {
   );
   assert.equal(VERSION, packageDocument.version);
 });
+
+test("published package keeps the ClipCheck executable mapping", () => {
+  const packageDocument = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  const executable = readFileSync(
+    new URL("../bin/clipcheck.js", import.meta.url),
+    "utf8",
+  );
+
+  assert.equal(packageDocument.bin?.clipcheck, "bin/clipcheck.js");
+  assert.ok(executable.startsWith("#!/usr/bin/env node\n"));
+});

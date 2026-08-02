@@ -46,5 +46,8 @@ jobs:
       - name: Inspect package contents
         run: npm run pack:check
 
+      - name: Validate npm publish metadata
+        run: npm run publish:check
+
       - name: Publish package
         run: npm publish

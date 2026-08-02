@@ -5,7 +5,7 @@
   "author": "Cameron Emery",
   "type": "module",
   "bin": {
-    "clipcheck": "./bin/clipcheck.js"
+    "clipcheck": "bin/clipcheck.js"
   },
   "files": [
     "bin",
@@ -19,7 +19,8 @@
   "scripts": {
     "test": "node --test",
     "check": "node --check bin/clipcheck.js && npm test",
-    "pack:check": "npm pack --dry-run"
+    "pack:check": "npm pack --dry-run",
+    "publish:check": "npm publish --dry-run --access public"
   },
   "engines": {
     "node": ">=20"
