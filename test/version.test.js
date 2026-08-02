@@ -21,5 +21,5 @@ test("published package keeps the ClipCheck executable mapping", () => {
   );
 
   assert.equal(packageDocument.bin?.clipcheck, "bin/clipcheck.js");
-  assert.ok(executable.startsWith("#!/usr/bin/env node\n"));
+  assert.equal(executable.split(/\r?\n/, 1)[0], "#!/usr/bin/env node");
 });
